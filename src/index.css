@@ -1813,12 +1813,3 @@ footer p {
 @media (prefers-reduced-motion: reduce) {
   .experience-chevron { transition: none; }
 }
-
-/* Keep all navigation controls reachable on narrow phones. */
-@media (max-width: 430px) {
-  .nav-container .brand { font-size: 18px; }
-  .nav-actions { gap: 5px; }
-}
-@media (max-width: 350px) {
-  .nav-actions .nav-resume { display: none; } /* The hero download remains visible. */
-}

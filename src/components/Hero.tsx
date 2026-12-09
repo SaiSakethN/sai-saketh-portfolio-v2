@@ -1,125 +1,120 @@
-import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowDown, ArrowUpRight, ChevronDown, Download, Pencil, ScanLine, X } from "lucide-react";
-import * as Popover from "@radix-ui/react-popover";
-import * as Slider from "@radix-ui/react-slider";
-import { experience, profile } from "../data/portfolio";
+import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight, Download, Pause, Play } from "lucide-react";
+import { profile } from "../data/portfolio";
 import { SocialLinks } from "./Shared";
-import "./HeroNotebook.css";
-
-// An original, portfolio-specific take on Clevision's Henry / Portfolio Hero from 21st.dev.
-// No Henry demo assets, personal details, or account-gated source are bundled.
-const portrait = "/images/sai-saketh-grey.webp";
-
-function CareerStamps() {
-  return (
-    <div className="notebook-career" aria-label="Career notes">
-      {experience.map((job) => (
-        <Popover.Root key={job.number}>
-          <Popover.Trigger className="notebook-stamp">
-            {job.company === "Vivma Software Inc." ? "Vivma Software" : job.company}
-            <ChevronDown aria-hidden="true" size={13} />
-          </Popover.Trigger>
-          <Popover.Portal>
-            <Popover.Content className="notebook-popover" sideOffset={9} collisionPadding={14} aria-label={job.company + " career note"}>
-              <Popover.Close className="notebook-popover-close" aria-label="Close career note"><X size={17} aria-hidden="true" /></Popover.Close>
-              <p className="eyebrow">{job.dates}</p>
-              <h2>{job.company}</h2>
-              <p className="notebook-popover-role">{job.role}</p>
-              <p>{job.summary}</p>
-              <p className="notebook-popover-detail">{job.points[0]}</p>
-              <Popover.Close asChild>
-                <a className="text-link" href="#experience">See work history <ArrowUpRight size={14} aria-hidden="true" /></a>
-              </Popover.Close>
-              <Popover.Arrow className="notebook-popover-arrow" />
-            </Popover.Content>
-          </Popover.Portal>
-        </Popover.Root>
-      ))}
-    </div>
-  );
-}
-
-function PortraitStudy() {
-  const [blend, setBlend] = useState(44);
-  return (
-    <figure className="notebook-figure">
-      <div className="notebook-figure-label">
-        <span><Pencil size={14} aria-hidden="true" /> Portrait study</span>
-        <span>FIG. 01</span>
-      </div>
-      <div className="notebook-portrait" style={{ "--blend": blend + "%" } as CSSProperties}>
-        <svg className="notebook-filter-definitions" width="0" height="0" aria-hidden="true">
-          <defs>
-            <filter id="notebook-pencil" colorInterpolationFilters="sRGB">
-              <feColorMatrix type="saturate" values="0" result="gray" />
-              <feComponentTransfer in="gray" result="inverted">
-                <feFuncR type="linear" slope="-1" intercept="1" />
-                <feFuncG type="linear" slope="-1" intercept="1" />
-                <feFuncB type="linear" slope="-1" intercept="1" />
-              </feComponentTransfer>
-              <feGaussianBlur in="inverted" stdDeviation="2.3" result="soft" />
-              <feBlend in="gray" in2="soft" mode="color-dodge" result="pencil" />
-              <feComponentTransfer in="pencil">
-                <feFuncR type="gamma" amplitude="1" exponent="8" offset="0" />
-                <feFuncG type="gamma" amplitude="1" exponent="8" offset="0" />
-                <feFuncB type="gamma" amplitude="1" exponent="8" offset="0" />
-              </feComponentTransfer>
-            </filter>
-          </defs>
-        </svg>
-        <img src={portrait} width={640} height={640} fetchPriority="high" alt="AI-enhanced professional portrait of Sai Saketh Nagavalli" />
-        <img src={portrait} width={640} height={640} className="notebook-sketch" alt="" aria-hidden="true" />
-        <span className="notebook-portrait-guide" aria-hidden="true" />
-      </div>
-      <figcaption className="notebook-caption">
-        <div className="notebook-slider-labels" aria-hidden="true"><span>Sketch</span><span>Portrait</span></div>
-        <Slider.Root className="notebook-slider" value={[blend]} onValueChange={([next]) => setBlend(next)} min={0} max={100} step={1}>
-          <Slider.Track className="notebook-slider-track"><Slider.Range className="notebook-slider-range" /></Slider.Track>
-          <Slider.Thumb className="notebook-slider-thumb" aria-label="Reveal portrait" aria-valuetext={blend + " percent portrait"} />
-        </Slider.Root>
-        <p><ScanLine size={13} aria-hidden="true" /> Drag or use the arrow keys to reveal the portrait.</p>
-      </figcaption>
-    </figure>
-  );
-}
-
+const roles = [
+  { first: "Data", second: "Scientist" },
+  { first: "GenAI", second: "Engineer" },
+  { first: "Machine Learning", second: "Engineer" },
+];
 export default function Hero() {
-  const [greetingPinned, setGreetingPinned] = useState(false);
+  const [role, setRole] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   useEffect(() => {
-    function readScroll() { setGreetingPinned(window.scrollY > 180); }
-    window.addEventListener("scroll", readScroll, { passive: true });
-    readScroll();
-    return () => window.removeEventListener("scroll", readScroll);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      setReduced(preference.matches);
+      if (preference.matches) setRole(0);
+    };
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
   }, []);
+  useEffect(() => {
+    if (paused || reduced) return;
+    const timer = window.setInterval(() => {
+      setRole((index) => (index + 1) % roles.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [paused, reduced]);
+  const current = roles[role];
   return (
-    <section id="home" className="notebook-hero" tabIndex={-1} aria-labelledby="hero-title">
-      <div className="container">
-        <div className="notebook-rule">
-          <span className={greetingPinned ? "notebook-greeting notebook-greeting-quiet" : "notebook-greeting"}>Hello, I’m Sai.</span>
-          <span>DELRAY BEACH, FL</span>
+    <section id="home" className="hero" aria-labelledby="hero-title">
+      <div className="container hero-grid">
+        <div className="portrait-area">
+          <img
+            src="/images/sai-saketh-grey.webp"
+            alt="AI-enhanced professional portrait of Sai Saketh Nagavalli"
+            width={640}
+            height={640}
+            fetchPriority="high"
+          />
+          <span className="portrait-caption">Florida, USA</span>
         </div>
-        <div className="notebook-grid">
-          <div className="notebook-copy">
-            <p className="eyebrow">{profile.name}</p>
-            <h1 id="hero-title">Applied <mark>AI</mark> &amp;<br /> data science<span className="notebook-dot">.</span></h1>
-            <p className="notebook-lead">{profile.intro}</p>
-            <p className="eyebrow notebook-stamp-label">Career notes</p>
-            <CareerStamps />
-            <div className="hero-buttons notebook-actions">
-              <a className="button primary" href="#projects">View Projects <ArrowUpRight size={17} aria-hidden="true" /></a>
-              <a className="button secondary" href={profile.resume} download>Download Resume <Download size={16} aria-hidden="true" /></a>
-            </div>
-            <div className="hero-links notebook-links">
-              <SocialLinks />
-              <a href="#contact">Contact <ArrowUpRight size={14} aria-hidden="true" /></a>
-            </div>
+        <div className="hero-copy">
+          <p className="eyebrow hero-name">{profile.name}</p>
+          <div className="role-area">
+            <h1
+              id="hero-title"
+              className={"rotating-role" + (role === 2 ? " long-role" : "")}
+              aria-label="Data Scientist, GenAI Engineer, and Machine Learning Engineer"
+            >
+              <span key={role} className="role-copy" aria-hidden="true">
+                <span>{current.first}</span>
+                <span>
+                  {current.second}
+                  <span className="accent">.</span>
+                </span>
+              </span>
+            </h1>
           </div>
-          <PortraitStudy />
+          <div className="role-controls">
+            {reduced ? (
+              <span className="role-static-label">
+                AI / DATA / MACHINE LEARNING
+              </span>
+            ) : (
+              <>
+                <span aria-hidden="true">
+                  {String(role + 1).padStart(2, "0")} /{" "}
+                  {String(roles.length).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPaused((value) => !value)}
+                  aria-label={
+                    paused ? "Resume role rotation" : "Pause role rotation"
+                  }
+                >
+                  {paused ? <Play size={12} /> : <Pause size={12} />}
+                  {paused ? "Resume titles" : "Pause titles"}
+                </button>
+              </>
+            )}
+          </div>
+          <p className="hero-statement">
+            Complex data. <span>Useful intelligence.</span>
+          </p>
+          <p className="hero-description">{profile.intro}</p>
+          <div className="hero-buttons">
+            <a className="button primary" href="#projects">
+              View Projects
+              <ArrowUpRight size={18} />
+            </a>
+            <a className="button secondary" href={profile.resume} download>
+              Download Resume
+              <Download size={17} />
+            </a>
+          </div>
+          <div className="hero-links">
+            <SocialLinks />
+            <a href="#contact">
+              Contact
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
         </div>
-        <div className="notebook-bottom">
-          <a href="#about"><ArrowDown size={14} aria-hidden="true" /> Explore the work</a>
-          <p>RETRIEVAL / FORECASTING / EVALUATION</p>
-        </div>
+      </div>
+      <div className="container hero-bottom">
+        <a href="#about">
+          <ArrowDown size={14} />
+          Explore the work
+        </a>
+        <p>
+          RETRIEVAL <span>/</span> MACHINE LEARNING <span>/</span> EVALUATION
+        </p>
       </div>
     </section>
   );
