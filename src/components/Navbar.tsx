@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Sun, Moon, Menu, X, ArrowDown } from "lucide-react";
 import { profile } from "../data/portfolio";
+import QuickJump from "./QuickJump";
 const links = [
   "About",
   "Experience",
@@ -108,6 +109,7 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="nav-actions">
+          <QuickJump />
           <button
             className="icon-button theme-toggle"
             onClick={() => setDark(!dark)}

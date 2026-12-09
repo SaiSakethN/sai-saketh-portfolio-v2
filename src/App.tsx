@@ -1,5 +1,6 @@
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import Navbar from "./components/Navbar";
+import ReadingProgress from "./components/ReadingProgress";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
@@ -13,6 +14,7 @@ export default function App() {
         Skip to content
       </a>
       <Navbar />
+      <ReadingProgress />
       <main id="main" tabIndex={-1}>
         <Hero />
         <section

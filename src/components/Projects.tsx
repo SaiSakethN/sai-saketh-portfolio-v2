@@ -5,6 +5,7 @@ import type { Project } from "../data/portfolio";
 import { Tags, SectionLabel } from "./Shared";
 import ProjectPreview from "./ProjectPreview";
 import FeaturedProjects from "./FeaturedProjects";
+import CaseStudyPanels from "./CaseStudyPanels";
 const categories = ["All work", ...new Set(projects.map(p => p.category))];
 function CaseStudy({
   project,
@@ -36,7 +37,7 @@ function CaseStudy({
           e.currentTarget.querySelectorAll<HTMLElement>(
             'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
           ),
-        );
+        ).filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
         const first = focusable[0],
           last = focusable[focusable.length - 1];
         if (
@@ -79,7 +80,7 @@ function CaseStudy({
             aria-label="Close case study"
             autoFocus
           >
-            <X size={22} />
+            <X size={22} aria-hidden="true" />
           </button>
         </div>
         <h2 id="case-title">{project.title}</h2>
@@ -90,36 +91,14 @@ function CaseStudy({
           <span>{project.metricLabel}</span>
         </div>
         <p className="project-source-links"><a href={project.github} target="_blank" rel="noreferrer">Source code</a> · <a href={project.documentation} target="_blank" rel="noreferrer">Technical evidence</a>{project.demo && <> · <a href={project.demo} target="_blank" rel="noreferrer">Live demo</a></>}</p><p className="caption">{project.status} · Source reviewed {project.lastVerified}</p>
-        <h3>The problem</h3>
-        <p>{project.problem}</p>
-        <h3>My technical contribution</h3>
-        <ul>
-          {project.approach.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <h3>High-level workflow</h3>
-        <p className="caption">Source-backed workflow overview.</p>
-        <ol className="case-workflow">
-          {project.workflow.map((item, i) => (
-            <li key={item}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              {item}
-              {i < project.workflow.length - 1 && (
-                <ArrowRight size={15} aria-hidden="true" />
-              )}
-            </li>
-          ))}
-        </ol>
-        <h3>Results & impact</h3>
-        <p>{project.outcome}</p>
+        <CaseStudyPanels project={project} />
         <div className="scope-note" id="case-scope">
           <strong>Scope & limitations</strong>
           <p>{project.scope}</p>
         </div>
         <button className="button secondary" onClick={onClose}>
           Back to selected work
-          <ArrowRight size={16} />
+          <ArrowRight size={16} aria-hidden="true" />
         </button>
       </div>
     </dialog>
