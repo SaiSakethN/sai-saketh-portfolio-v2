@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import { SectionLabel, Tags } from "./components/Shared";
+import { Accordion, AccordionItem, AccordionContent, AccordionTrigger } from "./components/ui/Accordion";
 import { experience, skills, certifications } from "./data/portfolio";
 export default function App() {
   return (
@@ -56,27 +57,31 @@ export default function App() {
             <h3 id="experience-heading" className="section-intro">
               Applied work. Measurable outcomes.
             </h3>
-            <div className="experience-list">
+            <Accordion type="multiple" defaultValue={[experience[0].number]} className="experience-list" aria-label="Work history">
               {experience.map((job) => (
-                <article className="experience-row" key={job.company}>
+                <AccordionItem className="experience-row" key={job.number} value={job.number}>
                   <div className="experience-meta">
                     <span className="job-marker" aria-hidden="true" />
                     <span>{job.dates}</span>
                   </div>
-                  <div className="experience-title">
-                    <h4>{job.company}</h4>
-                    <p>{job.role}</p>
-                  </div>
+                  <AccordionTrigger>
+                    <span className="experience-toggle-label">
+                      <span>{job.company}</span>
+                      <span className="experience-toggle-role">{job.role}</span>
+                    </span>
+                  </AccordionTrigger>
                   <p className="job-summary">{job.summary}</p>
-                  <ul className="experience-points">
-                    {job.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                  <Tags items={job.tags} />
-                </article>
+                  <AccordionContent>
+                    <ul className="experience-points">
+                      {job.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <Tags items={job.tags} />
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
           </div>
         </section>
         <Projects />

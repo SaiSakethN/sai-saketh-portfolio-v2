@@ -4,6 +4,7 @@ import { projects } from "../data/portfolio";
 import type { Project } from "../data/portfolio";
 import { Tags, SectionLabel } from "./Shared";
 import ProjectPreview from "./ProjectPreview";
+import FeaturedProjects from "./FeaturedProjects";
 const categories = ["All work", ...new Set(projects.map(p => p.category))];
 function CaseStudy({
   project,
@@ -131,6 +132,10 @@ export default function Projects() {
   const shown = projects.filter(
     (p) => filter === "All work" || p.category === filter,
   );
+  function open(project: Project, button: HTMLButtonElement) {
+    trigger.current = button;
+    setSelected(project);
+  }
   function close() {
     setSelected(null);
     requestAnimationFrame(() =>
@@ -149,16 +154,14 @@ export default function Projects() {
         <div className="section-content">
           <p className="eyebrow">INDEPENDENT ENGINEERING PROJECTS</p>
           <h3 id="projects-heading">
-            The problem. The process.
-            <br />
-            The work behind the outcome.
+            Three projects worth a closer look.
           </h3>
           <p>
-            A closer look at retrieval, prediction, and product intelligence.
-            Explore the implementation, evaluation evidence and current limits of each project.
+            See what I built, why I made the key design decisions, and what the results actually support.
           </p>
         </div>
       </div>
+      <FeaturedProjects onOpen={open} />
       <div className="project-toolbar">
         <span className="toolbar-label">Filter by discipline</span>
         <div
@@ -200,10 +203,7 @@ export default function Projects() {
                 </div>
                 <button
                   className="case-link"
-                  onClick={(e) => {
-                    trigger.current = e.currentTarget;
-                    setSelected(p);
-                  }}
+                  onClick={(e) => open(p, e.currentTarget)}
                   aria-label={"Read case study: " + p.title}
                 >
                   Read case study

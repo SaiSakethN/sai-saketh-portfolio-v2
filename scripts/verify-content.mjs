@@ -26,4 +26,10 @@ for(const company of ['Included Health','Neon IT Systems']) {
   assert.ok(!publicSource.includes(company) && !about.includes(company), `Stale experience: ${company}`);
 }
 assert.ok(fs.readFileSync('public/resume/Sai_Saketh_Nagavalli_Resume.pdf').subarray(0,5).equals(Buffer.from('%PDF-')));
+const collab = projects.find(p=>p.id==='collabdocs');
+assert.ok(!collab.demo, 'do not link the unavailable CollabDocs demo until its document workflow passes');
+const featured = fs.readFileSync('src/components/FeaturedProjects.tsx','utf8');
+for (const id of ['urbanlake','knowdoc-ai','careflow-ai']) {
+  assert.ok(projects.some(p=>p.id===id) && featured.includes(id), `Unknown featured project: ${id}`);
+}
 console.log('Content verification passed: 5 projects, source links, assets and scope boundaries.');
