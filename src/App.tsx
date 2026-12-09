@@ -5,14 +5,6 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import { SectionLabel, Tags } from "./components/Shared";
 import { experience, skills, certifications } from "./data/portfolio";
-const toolkit = [
-  { title: "Languages & data", items: skills[0].items },
-  { title: "Generative AI", items: skills[1].items },
-  { title: "Machine learning", items: skills[2].items },
-  { title: "Deep learning & NLP", items: skills[3].items },
-  { title: "Cloud & delivery", items: skills[4].items },
-  { title: "Product analytics", items: skills[5].items },
-];
 export default function App() {
   return (
     <>
@@ -36,19 +28,16 @@ export default function App() {
               <br className="desktop-break" /> to building grounded AI.
             </h3>
             <p>
-              I’m Sai Saketh, a Data Scientist working across machine
-              learning, product analytics, and production AI. My work starts
-              with making data usable and continues through retrieval,
-              prediction, evaluation, and monitoring.
+              I’m Sai Saketh, a data scientist working across generative AI, machine
+              learning, and product analytics. I build systems that help people
+              ask better questions of their data and act on the answers.
             </p>
             <p>
-              At Included Health, I work on member navigation and care
-              recommendations. Previously, at Neon IT Systems, I developed
-              predictive models, NLP workflows, and product experiments.
-            </p>
-            <p>
-              I’m especially interested in AI that is grounded in relevant
-              information and evaluated against meaningful outcomes.
+              At Databricks, my work focuses on a natural-language assistant for
+              governed analytics. At Informative Web Solutions, I worked on
+              demand forecasts and courier ETAs for a delivery and mobility
+              marketplace. Earlier, I built a SaaS churn model as a freelancer
+              with Vivma Software.
             </p>
             <a className="text-link" href="#experience">
               A closer look at my experience
@@ -103,7 +92,7 @@ export default function App() {
               Across the data & AI lifecycle.
             </h3>
             <dl className="skills-list">
-              {toolkit.map((skill) => (
+              {skills.map((skill) => (
                 <div className="skill-row" key={skill.title}>
                   <dt>{skill.title}</dt>
                   <dd>{skill.items.join(" · ")}</dd>

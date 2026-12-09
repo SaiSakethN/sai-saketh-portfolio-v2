@@ -6,122 +6,161 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sai-saketh-nagavalli/",
   resume: "/resume/Sai_Saketh_Nagavalli_Resume.pdf",
   intro:
-    "I build retrieval systems, predictive models, and evaluation workflows that turn complex data into useful, dependable AI experiences.",
+    "I build generative AI assistants and predictive models, from retrieval over governed data to demand forecasting and churn prediction.",
 };
 export const experience = [
   {
-    "company": "Included Health",
+    "company": "Databricks",
     "role": "Data Scientist, Gen AI",
     "dates": "Jan 2026 — Present",
     "number": "01",
-    "summary": "Grounded navigation, recommendation quality and evaluation.",
+    "summary": "Governed analytics, retrieval and production GenAI.",
     "points": [
-      "Built a RAG member-navigation assistant over 1M+ provider, benefits and clinical records; resume-reported grounded-answer accuracy improved from 84% to 93%, with 22% fewer live-agent escalations.",
-      "Engineered dense retrieval, metadata filtering and cross-encoder reranking; reported nDCG@10 improved by 0.14 with p95 latency under 1.8 seconds.",
-      "Established 1,500+ labeled evaluation scenarios and calibrated LLM-as-judge against human reviewers at Cohen’s kappa 0.82.",
-      "Ran personalization experiments across 5M+ interactions; reported 9% higher self-service resolution and a 17-percentage-point improvement in top-5 recommendation precision over a heuristic baseline.",
-      "Partnered with Product, ML Engineering and clinical reviewers on HITL and monitoring, retiring roughly 400 manual reviews monthly."
+      "Built a natural-language analytics assistant for governed Delta Lake data. Indexed 2M+ documentation chunks with Databricks Vector Search, FAISS and Hugging Face sentence-transformers, reaching 92% answer accuracy.",
+      "Fine-tuned Llama 3 with LoRA in PyTorch, reducing hallucinated SQL by 41% on a held-out evaluation set.",
+      "Built MCP servers and orchestrated multi-step query planning with LangChain and LangGraph.",
+      "Shipped FastAPI services using AWS Bedrock, Docker CI/CD, MLflow and automated evaluation gates, shortening release cycles from days to hours.",
+      "Reduced average response cost by 28% while keeping p95 latency below 3 seconds."
     ],
     "tags": [
       "RAG",
-      "LLM evaluation",
-      "Learning to rank",
-      "PySpark",
-      "Experimentation"
+      "Databricks",
+      "PyTorch",
+      "LoRA",
+      "MCP",
+      "LangGraph",
+      "MLflow"
     ]
   },
   {
-    "company": "Neon IT Systems",
+    "company": "Informative Web Solutions",
     "role": "Data Scientist",
     "dates": "Feb 2022 — Jul 2024",
     "number": "02",
-    "summary": "Predictive modeling, experimentation and product analytics.",
+    "summary": "Demand forecasting and experimentation for a delivery and mobility marketplace.",
     "points": [
-      "Consolidated 10M+ user, transaction and clickstream records with PySpark, SQL and ETL pipelines into reusable features.",
-      "Trained XGBoost and logistic-regression churn/propensity models; resume reports 0.86 ROC-AUC and an 11% reduction in monthly churn from informed retention campaigns.",
-      "Applied K-means/RFM segmentation, sequential A/B testing and uplift modeling to support prioritization and recommendation decisions.",
-      "Developed NLP workflows over 500K+ support tickets and survey responses; reported an 18% reduction in ticket handling time.",
-      "Forecasted demand with SARIMA and boosted regressors, automated AWS ML pipelines, and mentored three analysts on drift detection and retraining."
+      "Traced peak-hour cancellations to gaps in courier supply and built an XGBoost demand forecast using PostgreSQL features. Cancellations fell from above 12% to 7%.",
+      "Built a Snowflake feature pipeline with nightly Airflow refreshes to make forecasting training sets reproducible.",
+      "Modeled courier ETAs with TensorFlow, reducing mean error from 9 to 4 minutes, and used Monte Carlo simulations to stress-test surge pricing.",
+      "Evaluated pricing changes with A/B testing and causal inference, reporting the results in Power BI and Tableau."
     ],
     "tags": [
       "XGBoost",
-      "SQL / PySpark",
-      "NLP",
-      "AWS",
-      "Statistics"
+      "PostgreSQL",
+      "Snowflake",
+      "Airflow",
+      "TensorFlow",
+      "A/B testing"
+    ]
+  },
+  {
+    "company": "Vivma Software Inc.",
+    "role": "Junior Data Scientist (Freelance)",
+    "dates": "Aug 2021 — Jan 2022",
+    "number": "03",
+    "summary": "Churn modeling for an enterprise B2B SaaS product.",
+    "points": [
+      "Prepared subscription and usage data for 400K+ accounts and analyzed engagement signals using pandas, R and SciPy.",
+      "Built a logistic-regression churn classifier that reached 0.84 ROC-AUC and flagged at-risk accounts a quarter before renewal.",
+      "Shared reproducible Python notebooks in Git that helped inform the production model’s feature set."
+    ],
+    "tags": [
+      "Python",
+      "R",
+      "pandas",
+      "SciPy",
+      "Scikit-learn",
+      "Git"
     ]
   }
 ];
+
 export const skills = [
   {
-    title: "Programming & data",
-    icon: "data",
-    items: ["Python", "SQL", "PySpark", "Pandas", "NumPy", "Apache Spark"],
+    "title": "Programming & data engineering",
+    "icon": "data",
+    "items": [
+      "Python",
+      "R",
+      "SQL",
+      "PostgreSQL",
+      "PySpark",
+      "Delta Lake",
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ]
   },
   {
-    title: "Generative AI",
-    icon: "ai",
-    items: [
-      "LLMs",
+    "title": "Generative AI & LLMs",
+    "icon": "ai",
+    "items": [
       "RAG",
-      "Embeddings",
-      "Vector search",
-      "Reranking",
+      "Transformers",
+      "Hugging Face",
+      "LangChain",
+      "LangGraph",
+      "MCP",
+      "Databricks Vector Search",
+      "FAISS",
       "Prompt engineering",
-      "LLM evaluation",
-      "HITL",
-    ],
+      "LoRA"
+    ]
   },
   {
-    title: "Machine learning",
-    icon: "model",
-    items: [
+    "title": "Machine learning & statistics",
+    "icon": "model",
+    "items": [
       "Scikit-learn",
       "XGBoost",
-      "Classification",
-      "Regression",
-      "Clustering",
+      "Time-series forecasting",
       "Feature engineering",
-    ],
-  },
-  {
-    title: "Deep learning & NLP",
-    icon: "nlp",
-    items: [
-      "TensorFlow",
-      "Keras",
-      "Neural networks",
-      "Sentiment analysis",
-      "Text classification",
-      "TF-IDF",
-    ],
-  },
-  {
-    title: "MLOps & cloud",
-    icon: "cloud",
-    items: [
-      "AWS",
-      "Docker",
-      "ML pipelines",
-      "Batch inference",
-      "Model deployment",
-      "Monitoring",
-      "Drift detection",
-    ],
-  },
-  {
-    title: "Product analytics",
-    icon: "analytics",
-    items: [
-      "A/B testing",
-      "Funnel analysis",
-      "Cohort analysis",
-      "Segmentation",
       "Hypothesis testing",
-      "Behavioral analytics",
-    ],
+      "Monte Carlo simulation"
+    ]
   },
+  {
+    "title": "Deep learning & scientific Python",
+    "icon": "nlp",
+    "items": [
+      "PyTorch",
+      "TensorFlow",
+      "pandas",
+      "NumPy",
+      "SciPy",
+      "Matplotlib",
+      "Seaborn"
+    ]
+  },
+  {
+    "title": "Cloud, APIs & MLOps",
+    "icon": "cloud",
+    "items": [
+      "AWS Bedrock",
+      "Databricks",
+      "MLflow",
+      "Docker",
+      "Kubernetes",
+      "FastAPI",
+      "Flask",
+      "REST APIs",
+      "Microservices",
+      "CI/CD",
+      "Git"
+    ]
+  },
+  {
+    "title": "Experimentation & visualization",
+    "icon": "analytics",
+    "items": [
+      "A/B testing",
+      "Causal inference",
+      "Power BI",
+      "Tableau"
+    ]
+  }
 ];
+
 export type Project = {
   id: string; title: string; category: string; company: string;
   summary: string; metric: string; metricLabel: string; tags: string[];

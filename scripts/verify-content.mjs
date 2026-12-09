@@ -17,4 +17,13 @@ const publicSource=fs.readFileSync('src/data/portfolio.ts','utf8');
 assert.ok(publicSource.includes('saisakethnagavalli@gmail.com'));
 assert.ok(publicSource.includes('Delray Beach, Florida'));
 assert.ok(!publicSource.includes('phoneHref'));
+const about=fs.readFileSync('src/App.tsx','utf8');
+for(const company of ['Databricks','Informative Web Solutions','Vivma Software']) {
+  assert.ok(publicSource.includes(company), `Missing experience: ${company}`);
+  assert.ok(about.includes(company), `Outdated bio: ${company}`);
+}
+for(const company of ['Included Health','Neon IT Systems']) {
+  assert.ok(!publicSource.includes(company) && !about.includes(company), `Stale experience: ${company}`);
+}
+assert.ok(fs.readFileSync('public/resume/Sai_Saketh_Nagavalli_Resume.pdf').subarray(0,5).equals(Buffer.from('%PDF-')));
 console.log('Content verification passed: 5 projects, source links, assets and scope boundaries.');
