@@ -118,7 +118,6 @@ export default function App() {
               An analytical foundation.
             </h3>
             <article className="education-row">
-              <span className="eyebrow">Aug 2024 — May 2026</span>
               <h4>Florida Atlantic University</h4>
               <p className="degree">
                 Master of Science in Data Science and Analytics
